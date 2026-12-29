@@ -15,6 +15,13 @@ internal sealed class ReconnectStateMachine
     private int _attempt;
     private DateTimeOffset _nextAttemptAt;
 
+    public DateTimeOffset NextAttemptAt => _nextAttemptAt;
+    public int Attempt => _attempt;
+
+    public static bool IsSquadInvite(string url) =>
+        System.Text.RegularExpressions.Regex.IsMatch(url, @"\Asteam://joinlobby/393380/[1-9][0-9]{0,19}\z")
+        && ulong.TryParse(url.AsSpan(url.LastIndexOf('/') + 1), out _);
+
     public bool ShouldOpen(string targetKey, bool isCurrentUserPresent, DateTimeOffset now, Action<string> log)
     {
         if (isCurrentUserPresent)
@@ -34,10 +41,7 @@ internal sealed class ReconnectStateMachine
         }
 
         if (now < _nextAttemptAt)
-        {
-            log($"Reconnect: цель {targetKey} ещё не подтверждена; следующая попытка после {_nextAttemptAt:HH:mm:ss}");
             return false;
-        }
 
         return true;
     }

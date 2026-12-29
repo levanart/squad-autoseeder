@@ -26,7 +26,17 @@ internal sealed class AuthService
 
     public bool CompleteLogin(string callback)
     {
-        if (!Uri.TryCreate(callback, UriKind.Absolute, out var uri) || uri.Scheme != "autoseeder") return false;
+        if (!Uri.TryCreate(callback, UriKind.Absolute, out var uri) ||
+            uri.Scheme != "autoseeder" || uri.Host != "auth" || uri.UserInfo.Length != 0) return false;
+        try { return AcceptSession(uri); }
+        catch (Exception ex) when (ex is ArgumentException or FormatException or InvalidOperationException or JsonException)
+        {
+            return false;
+        }
+    }
+
+    private bool AcceptSession(Uri uri)
+    {
         var values = uri.Fragment.TrimStart('#').Split('&', StringSplitOptions.RemoveEmptyEntries)
             .Select(x => x.Split('=', 2))
             .Where(x => x.Length == 2)
@@ -37,8 +47,10 @@ internal sealed class AuthService
         var root = claims.RootElement;
         var steamId = root.TryGetProperty("steam_id", out var steamIdValue) ? steamIdValue.GetString() ?? string.Empty : string.Empty;
         var username = root.TryGetProperty("unique_name", out var usernameValue) ? usernameValue.GetString() ?? steamId : steamId;
-        Current = new AuthState(access, refresh, steamId, username);
-        _store.Save(Current);
+        if (string.IsNullOrWhiteSpace(steamId) || string.IsNullOrWhiteSpace(refresh)) return false;
+        var state = new AuthState(access, refresh, steamId, username);
+        _store.Save(state);
+        Current = state;
         return true;
     }
 
@@ -55,6 +67,8 @@ internal sealed class AuthService
         using var handler = new HttpClientHandler { CookieContainer = cookies };
         using var client = new HttpClient(handler);
         using var response = await client.PostAsync($"{BaseUrl}/api/auth/refresh", null, cancellationToken);
+
+        if (!ReferenceEquals(Current, state)) throw new SessionExpiredException("Сессия изменена.");
 
         // 401/403 — refresh-токен отозван или просрочен: повторять бессмысленно, сессию надо сбросить.
         // Прочие коды (5xx, 429) считаем временными и сессию сохраняем, чтобы пережить перезапуск сервера.

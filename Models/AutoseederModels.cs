@@ -17,20 +17,24 @@ public sealed record AutoseederServer(
     string? JoinUrl,
     string Status)
 {
-    public string PlayerLabel => Online is null ? "—" : $"{Online} игроков";
+    public string PlayerLabel => Online is null ? "Нет данных" : $"{Online} / {SeedThreshold}";
+    public double Progress => Math.Clamp((Online ?? 0) * 100d / Math.Max(1, SeedThreshold), 0, 100);
     public string QueueLabel => Queue is > 0 ? $"Очередь: {Queue}" : string.Empty;
     public string StatusLabel => Status switch
     {
         "unavailable" or "offline" => "Недоступен",
-        "online_unknown" => "Обновление данных",
+        "stale" or "online_unknown" => "Данные устарели",
+        _ when IsCurrentUserPresent => "Вы на сервере",
         "error" => "Ошибка получения статуса",
         _ when ShouldSeed => IsSelected ? "Целевой сервер" : "Нужен сид",
-        _ => "Засижен"
+        _ when Online >= SeedThreshold => "Порог достигнут",
+        _ => "Сид не требуется"
     };
     public string StatusColor => Status switch
     {
         "unavailable" or "offline" or "error" => "#FFFF5C5C",
-        "online_unknown" => "#FFFF9A4A",
+        "stale" or "online_unknown" => "#FFFF9A4A",
+        _ when IsCurrentUserPresent => "#FF29D67C",
         _ when ShouldSeed => "#FFFBBF24",
         _ => "#FF29D67C"
     };

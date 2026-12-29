@@ -3,7 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:controls="clr-namespace:Autoseeder.Client.Controls"
         xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
-        Title="5thMR · Автосидер" Width="1080" Height="760" MinWidth="860" MinHeight="620"
+        UseLayoutRounding="True" Title="5thMR · Автосидер" Width="1080" Height="760" MinWidth="860" MinHeight="620"
         Icon="Assets/app.ico"
         Background="{StaticResource PageBrush}" Foreground="{StaticResource TextBrush}"
         WindowStartupLocation="CenterScreen" WindowStyle="None" ResizeMode="CanResize">
@@ -58,144 +58,161 @@
   <Grid Background="{StaticResource PageBrush}">
     <Image Source="Assets/background.jpg" Stretch="UniformToFill" Opacity="0.9"
            IsHitTestVisible="False" RenderOptions.BitmapScalingMode="HighQuality">
-      <Image.Effect><BlurEffect Radius="7" KernelType="Gaussian" RenderingBias="Quality" /></Image.Effect>
+      <Image.Effect><BlurEffect Radius="14" KernelType="Gaussian" RenderingBias="Quality" /></Image.Effect>
     </Image>
     <Rectangle IsHitTestVisible="False">
       <Rectangle.Fill>
         <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-          <GradientStop Color="#9405070B" />
+          <GradientStop Color="#A805070B" />
           <GradientStop Color="#C207090E" Offset="0.55" />
           <GradientStop Color="#E0090A0D" Offset="1" />
         </LinearGradientBrush>
       </Rectangle.Fill>
     </Rectangle>
-    <Ellipse Width="620" Height="420" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="-260,-230,0,0" IsHitTestVisible="False">
-      <Ellipse.Fill><RadialGradientBrush><GradientStop Color="#32FF7A1A"/><GradientStop Color="#00FF7A1A" Offset="1"/></RadialGradientBrush></Ellipse.Fill>
-      <Ellipse.Effect><BlurEffect Radius="70" /></Ellipse.Effect>
-    </Ellipse>
-    <Ellipse Width="500" Height="360" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,-250,-240" IsHitTestVisible="False">
-      <Ellipse.Fill><RadialGradientBrush><GradientStop Color="#18FFB15C"/><GradientStop Color="#00FF7A1A" Offset="1"/></RadialGradientBrush></Ellipse.Fill>
-      <Ellipse.Effect><BlurEffect Radius="80" /></Ellipse.Effect>
-    </Ellipse>
-    <Ellipse Width="420" Height="280" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="300,-160,0,0" IsHitTestVisible="False" Opacity="0.75">
-      <Ellipse.Fill><RadialGradientBrush><GradientStop Color="#16FF7A1A"/><GradientStop Color="#00FF7A1A" Offset="1"/></RadialGradientBrush></Ellipse.Fill>
-      <Ellipse.Effect><BlurEffect Radius="92" /></Ellipse.Effect>
-    </Ellipse>
-    <Ellipse Width="360" Height="240" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="40,0,0,-150" IsHitTestVisible="False" Opacity="0.55">
-      <Ellipse.Fill><RadialGradientBrush><GradientStop Color="#12FFB15C"/><GradientStop Color="#00FF7A1A" Offset="1"/></RadialGradientBrush></Ellipse.Fill>
-      <Ellipse.Effect><BlurEffect Radius="84" /></Ellipse.Effect>
-    </Ellipse>
 
     <Grid>
-      <Grid.RowDefinitions><RowDefinition Height="58"/><RowDefinition Height="*"/></Grid.RowDefinitions>
-
-      <Border Grid.Row="0" Background="#B30A0C11" BorderBrush="#1CFFFFFF" BorderThickness="0,0,0,1" MouseLeftButtonDown="TitleBarMouseDown">
-        <Grid Margin="22,0,10,0">
-          <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+      <Grid.RowDefinitions>
+        <RowDefinition Height="64"/>
+        <RowDefinition Height="Auto"/>
+        <RowDefinition/>
+      </Grid.RowDefinitions>
+      <Border Background="#B80A0C11" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,0,0,1"
+              MouseLeftButtonDown="TitleBarMouseDown">
+        <Grid Margin="24,0,10,0">
           <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-            <Border Width="32" Height="32" CornerRadius="9" Background="{StaticResource AccentBrush}">
-              <TextBlock Text="5th" Foreground="#FF17100B" FontSize="12" FontWeight="Black" HorizontalAlignment="Center" VerticalAlignment="Center" />
-            </Border>
-            <StackPanel Margin="11,0,0,0" VerticalAlignment="Center">
-              <TextBlock Text="5thMR" FontSize="14" FontWeight="ExtraBold" />
-              <TextBlock Text="A U T O S E E D E R" Foreground="{StaticResource MutedBrush}" FontSize="8" FontWeight="Bold" />
-            </StackPanel>
+            <Image Source="Assets/logo.png" Width="44" Height="44" RenderOptions.BitmapScalingMode="HighQuality"/>
+            <TextBlock Text="5thMR" VerticalAlignment="Center" FontWeight="ExtraBold" FontSize="19" Margin="10,0"/>
           </StackPanel>
-          <StackPanel Grid.Column="1" Orientation="Horizontal" shell:WindowChrome.IsHitTestVisibleInChrome="True">
-            <Button Content="—" Style="{StaticResource WindowButtonStyle}" Click="MinimizeClick" />
+          <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+            <RadioButton x:Name="OverviewTab" Content="Обзор" IsChecked="True" Style="{StaticResource NavigationStyle}"/>
+            <RadioButton x:Name="ScheduleTab" Style="{StaticResource NavigationStyle}">
+              <StackPanel Orientation="Horizontal">
+                <TextBlock Text="Расписание"/>
+                <Ellipse Width="7" Height="7" Margin="8,0,0,0" Fill="{StaticResource AccentBrush}"
+                         ToolTip="{Binding Text, ElementName=ShutdownStatusText}"
+                         Visibility="{Binding IsEnabled, ElementName=CancelShutdownButton, Converter={StaticResource BoolVisibility}}"/>
+              </StackPanel>
+            </RadioButton>
+            <RadioButton x:Name="SystemTab" Content="Система" Style="{StaticResource NavigationStyle}"/>
+          </StackPanel>
+          <StackPanel HorizontalAlignment="Right" Orientation="Horizontal" shell:WindowChrome.IsHitTestVisibleInChrome="True">
+            <Button Content="—" ToolTip="Свернуть" Style="{StaticResource WindowButtonStyle}" Click="MinimizeClick" />
             <Button x:Name="MaximizeButton" Content="□" ToolTip="Развернуть" Style="{StaticResource WindowButtonStyle}" Click="MaximizeClick" />
-            <Button Content="✕" Style="{StaticResource WindowButtonStyle}" Click="CloseClick" />
+            <Button Content="✕" ToolTip="Закрыть" Style="{StaticResource WindowButtonStyle}" Click="CloseClick" />
           </StackPanel>
         </Grid>
       </Border>
 
-      <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
-                    PanningMode="VerticalOnly">
-        <Grid Margin="28,24,28,28" MinWidth="760">
-          <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/><RowDefinition Height="18"/><RowDefinition Height="Auto"/><RowDefinition Height="14"/>
-            <RowDefinition Height="3*" MinHeight="300"/><RowDefinition Height="14"/><RowDefinition Height="Auto" MinHeight="235"/>
-            <RowDefinition Height="14"/><RowDefinition Height="Auto"/>
-          </Grid.RowDefinitions>
-
-          <Grid x:Name="HeroSection" Opacity="0">
-            <Grid.RenderTransform><TranslateTransform x:Name="HeroTranslate" /></Grid.RenderTransform>
-            <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-            <StackPanel>
-              <TextBlock Text="АВТОСИДЕР" Style="{StaticResource EyebrowStyle}" />
-              <TextBlock Text="Сервер всегда под контролем" FontSize="30" FontWeight="ExtraBold" Margin="0,7,0,0" />
-              <TextBlock Text="Следим за онлайном и подключаем к серверу, которому нужен сид." Foreground="{StaticResource MutedBrush}" FontSize="14" Margin="0,8,0,0" />
+      <StackPanel Grid.Row="1" MaxWidth="1264" Margin="28,20,28,18">
+        <Grid x:Name="HeroSection" Opacity="0">
+          <Grid.RenderTransform><TranslateTransform x:Name="HeroTranslate" /></Grid.RenderTransform>
+          <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+          <StackPanel>
+            <TextBlock Text="5THMR   /   SQUAD" Style="{StaticResource EyebrowStyle}" />
+            <TextBlock Text="Автосидер" FontSize="28" FontWeight="ExtraBold" Margin="0,4,0,0" />
+            <WrapPanel Margin="0,8,0,0">
+              <TextBlock x:Name="FleetText" Text="Нет данных о серверах" Foreground="{StaticResource MutedBrush}" FontSize="13" Margin="0,0,18,0"/>
+              <TextBlock x:Name="SeedText" Foreground="{StaticResource AccentSoftBrush}" FontWeight="SemiBold" FontSize="13"/>
+            </WrapPanel>
+          </StackPanel>
+          <Border Grid.Column="1" Style="{StaticResource PanelStyle}" Padding="16,12" CornerRadius="14" VerticalAlignment="Center" Margin="24,0,0,0">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+              <Ellipse x:Name="AccountDot" Width="8" Height="8" Fill="#FF676B74" VerticalAlignment="Center" Margin="0,0,10,0" />
+              <StackPanel>
+                <TextBlock x:Name="AccountText" MaxWidth="190" TextTrimming="CharacterEllipsis" Text="Steam не подключён" FontSize="14" FontWeight="Bold" />
+                <TextBlock x:Name="AccountSubtext" Text="Авторизуйтесь для запуска" Foreground="{StaticResource MutedBrush}" FontSize="12" Margin="0,2,0,0" />
+              </StackPanel>
+              <Button x:Name="LogoutButton" Content="↪" ToolTip="Выйти из аккаунта"
+                      Click="LogoutClick" Visibility="Collapsed" Style="{StaticResource WindowButtonStyle}"
+                      Width="34" Height="34" Margin="12,0,0,0" />
             </StackPanel>
-            <Border Grid.Column="1" Style="{StaticResource PanelStyle}" Padding="16,12" CornerRadius="14" VerticalAlignment="Center" Margin="24,0,0,0">
-              <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                <Ellipse x:Name="AccountDot" Width="8" Height="8" Fill="#FF676B74" VerticalAlignment="Center" Margin="0,0,10,0" />
-                <StackPanel>
-                  <TextBlock x:Name="AccountText" Text="Steam не подключён" FontSize="12" FontWeight="Bold" />
-                  <TextBlock x:Name="AccountSubtext" Text="Авторизуйтесь для запуска" Foreground="{StaticResource MutedBrush}" FontSize="10" Margin="0,2,0,0" />
-                </StackPanel>
-                <Button x:Name="LogoutButton" Content="↪" ToolTip="Выйти из аккаунта"
-                        Click="LogoutClick" Visibility="Collapsed" Style="{StaticResource WindowButtonStyle}"
-                        Width="34" Height="34" Margin="12,0,0,0" />
-              </StackPanel>
-            </Border>
-          </Grid>
-
-          <Border x:Name="ControlPanel" Grid.Row="2" Style="{StaticResource PanelStyle}" Opacity="0">
-            <Border.RenderTransform><TranslateTransform x:Name="ControlTranslate" /></Border.RenderTransform>
-            <Grid>
-              <Grid.ColumnDefinitions><ColumnDefinition Width="6"/><ColumnDefinition Width="20"/><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-              <Border Width="4" CornerRadius="2" Background="{StaticResource AccentBrush}" Effect="{DynamicResource AccentLineGlow}" />
-              <StackPanel Grid.Column="2">
-                <StackPanel Orientation="Horizontal">
-                  <TextBlock Text="Управление" FontSize="18" FontWeight="Bold" />
-                  <Border x:Name="ActiveBadge" Visibility="Collapsed" Margin="12,0,0,0" Padding="10,4" CornerRadius="7" Background="#1529D67C" BorderBrush="#5529D67C" BorderThickness="1">
-                    <TextBlock Text="А К Т И В Е Н" Foreground="#FF4AE697" FontSize="9" FontWeight="ExtraBold" />
-                  </Border>
-                </StackPanel>
-                <TextBlock x:Name="StateText" Text="Автосидер выключен" Foreground="{StaticResource MutedBrush}" FontSize="13" Margin="0,7,0,0" />
-                <TextBlock x:Name="TargetText" Text="Войдите через Steam, чтобы начать" Foreground="{StaticResource TextBrush}" FontSize="15" FontWeight="SemiBold" Margin="0,14,0,0" />
-              </StackPanel>
-              <StackPanel Grid.Column="3" Orientation="Horizontal" VerticalAlignment="Center" Margin="20,0,0,0">
-                <Button x:Name="LoginButton" Content="Войти через Steam" Click="LoginClick" Style="{StaticResource PrimaryButtonStyle}" />
-                <Button x:Name="RefreshButton" Content="Обновить" Click="RefreshClick" IsEnabled="False" Style="{StaticResource BaseButtonStyle}" Margin="0,0,10,0" Visibility="Collapsed" />
-                <Button x:Name="ToggleButton" Content="Запустить" Click="ToggleClick" IsEnabled="False" Style="{StaticResource PrimaryButtonStyle}" MinWidth="124" Visibility="Collapsed" />
-              </StackPanel>
-            </Grid>
           </Border>
+        </Grid>
 
-          <Grid Grid.Row="4">
-            <Grid.ColumnDefinitions>
-              <ColumnDefinition Width="1.35*"/><ColumnDefinition Width="14"/>
-              <ColumnDefinition Width="0.95*"/><ColumnDefinition Width="14"/>
-              <ColumnDefinition Width="1*"/>
-            </Grid.ColumnDefinitions>
-            <Border x:Name="ServersPanel" Style="{StaticResource PanelStyle}" Padding="20" Opacity="0">
-              <Border.RenderTransform><TranslateTransform x:Name="ServersTranslate" /></Border.RenderTransform>
-              <DockPanel>
-                <Grid DockPanel.Dock="Top" Margin="4,0,4,16">
-                  <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                  <StackPanel Orientation="Horizontal">
-                    <Border Width="4" Height="17" CornerRadius="2" Background="{StaticResource AccentBrush}" Margin="0,1,10,0" />
-                    <TextBlock Text="Серверы" FontSize="17" FontWeight="Bold" />
-                  </StackPanel>
-                  <TextBlock Grid.Column="1" Text="L I V E" Foreground="{StaticResource AccentSoftBrush}" FontSize="9" FontWeight="ExtraBold" VerticalAlignment="Center" />
-                </Grid>
-                <ItemsControl x:Name="ServersList" Focusable="False" IsHitTestVisible="False">
+        <Border x:Name="ControlPanel" Margin="0,18,0,0" Padding="24,18" Style="{StaticResource PanelStyle}" Opacity="0">
+          <Border.RenderTransform><TranslateTransform x:Name="ControlTranslate" /></Border.RenderTransform>
+          <Grid>
+            <Grid.ColumnDefinitions><ColumnDefinition Width="6"/><ColumnDefinition Width="20"/><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+            <Border Width="4" CornerRadius="2" Background="{StaticResource AccentBrush}" />
+            <StackPanel Grid.Column="2">
+              <StackPanel Orientation="Horizontal">
+                <TextBlock Text="Подключение" FontSize="18" FontWeight="Bold" />
+                <Border x:Name="ActiveBadge" Visibility="Collapsed" Margin="12,0,0,0" Padding="10,4" CornerRadius="7" Background="#1529D67C" BorderBrush="#5529D67C" BorderThickness="1">
+                  <TextBlock Text="ВКЛЮЧЁН" Foreground="#FF4AE697" FontSize="11" FontWeight="ExtraBold" />
+                </Border>
+              </StackPanel>
+              <TextBlock x:Name="StateText" TextWrapping="Wrap" Text="Автосидер выключен" Foreground="{StaticResource MutedBrush}" FontSize="13" Margin="0,7,0,0" />
+              <TextBlock x:Name="TargetText" TextTrimming="CharacterEllipsis" ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}" Text="Войдите через Steam, чтобы начать" Foreground="{StaticResource TextBrush}" FontSize="15" FontWeight="SemiBold" Margin="0,14,0,0" />
+            </StackPanel>
+            <StackPanel Grid.Column="3" Orientation="Horizontal" VerticalAlignment="Center" Margin="20,0,0,0">
+              <Button x:Name="LoginButton" Content="Войти через Steam" Click="LoginClick" Style="{StaticResource PrimaryButtonStyle}" />
+              <Button x:Name="RetryButton" Content="Повторить" ToolTip="Проверить цель и повторить подключение в Steam" Click="RetryClick" Style="{StaticResource BaseButtonStyle}" Margin="0,0,10,0" Visibility="Collapsed" />
+              <Button x:Name="RefreshButton" Content="Обновить" Click="RefreshClick" IsEnabled="False" Style="{StaticResource BaseButtonStyle}" Margin="0,0,10,0" Visibility="Collapsed" />
+              <Button x:Name="ToggleButton" Content="Запустить" Click="ToggleClick" IsEnabled="False" Style="{StaticResource PrimaryButtonStyle}" MinWidth="124" Visibility="Collapsed" />
+            </StackPanel>
+          </Grid>
+        </Border>
+
+      </StackPanel>
+
+      <Grid Grid.Row="2" MaxWidth="1264" Margin="28,0,28,24"
+            Visibility="{Binding IsChecked, ElementName=OverviewTab, Converter={StaticResource BoolVisibility}}">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="1.2*"/>
+          <ColumnDefinition Width="18"/>
+          <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
+        <Border x:Name="ServersPanel" Style="{StaticResource PanelStyle}" Padding="20" Opacity="0">
+          <Border.RenderTransform><TranslateTransform x:Name="ServersTranslate" /></Border.RenderTransform>
+          <DockPanel>
+            <Grid DockPanel.Dock="Top" Margin="4,0,4,16">
+              <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+              <StackPanel Orientation="Horizontal">
+                <Border Width="4" Height="17" CornerRadius="2" Background="{StaticResource AccentBrush}" Margin="0,1,10,0" />
+                <TextBlock Text="Серверы" FontSize="18" FontWeight="Bold" />
+              </StackPanel>
+              <TextBlock Grid.Column="1" x:Name="ServerSummary" Text="НЕТ ДАННЫХ" Foreground="{StaticResource AccentSoftBrush}" FontSize="11" FontWeight="ExtraBold" VerticalAlignment="Center" />
+            </Grid>
+            <Grid>
+              <StackPanel VerticalAlignment="Center" Margin="12">
+                <StackPanel.Style>
+                  <Style TargetType="StackPanel">
+                    <Setter Property="Visibility" Value="Collapsed"/>
+                    <Style.Triggers>
+                      <DataTrigger Binding="{Binding HasItems, ElementName=ServersList}" Value="False">
+                        <Setter Property="Visibility" Value="Visible"/>
+                      </DataTrigger>
+                    </Style.Triggers>
+                  </Style>
+                </StackPanel.Style>
+                <Border Background="#14FF7A1A" CornerRadius="16" Width="56" Height="56" HorizontalAlignment="Center">
+                  <Path Data="M1,1 H29 V11 H1 Z M1,17 H29 V27 H1 Z M6,6 H9 M6,22 H9"
+                        Stroke="{StaticResource AccentSoftBrush}" StrokeThickness="2" StrokeLineJoin="Round"
+                        VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                </Border>
+                <TextBlock Text="Список серверов пуст" HorizontalAlignment="Center" FontSize="16" FontWeight="SemiBold" Margin="0,14,0,6"/>
+                <TextBlock Text="Здесь появятся онлайн и статус каждого сервера." TextWrapping="Wrap" TextAlignment="Center"
+                           MaxWidth="260" FontSize="13" Foreground="{StaticResource MutedBrush}"/>
+              </StackPanel>
+              <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                <ItemsControl x:Name="ServersList" Focusable="False">
                   <ItemsControl.ItemsPanel>
                     <ItemsPanelTemplate><VirtualizingStackPanel /></ItemsPanelTemplate>
                   </ItemsControl.ItemsPanel>
                   <ItemsControl.ItemTemplate>
                     <DataTemplate>
                       <Border Background="{Binding CardBackground}" BorderBrush="{Binding CardBorder}" BorderThickness="1"
-                              CornerRadius="14" Padding="16,14" Margin="0,0,0,9">
+                              CornerRadius="12" Padding="13,12" Margin="0,0,0,9" ToolTip="{Binding Name}">
                         <Grid>
                           <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                          <Grid.RowDefinitions><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                          <ProgressBar Grid.Row="1" Grid.ColumnSpan="3" Height="4" Margin="0,11,0,0" BorderThickness="0" Background="#25FFFFFF" Foreground="{Binding StatusColor}" Value="{Binding Progress, Mode=OneWay}" ToolTip="Онлайн относительно порога сида" />
                           <Ellipse Width="8" Height="8" Fill="{Binding StatusColor}" VerticalAlignment="Top" Margin="0,5,12,0">
                             <Ellipse.Effect><DropShadowEffect Color="{Binding StatusColor}" BlurRadius="8" ShadowDepth="0" Opacity="0.7" /></Ellipse.Effect>
                           </Ellipse>
                           <StackPanel Grid.Column="1">
                             <TextBlock Text="{Binding Name}" FontWeight="Bold" FontSize="14" TextTrimming="CharacterEllipsis" />
-                            <TextBlock Text="{Binding StatusLabel}" Foreground="{Binding StatusColor}" Margin="0,5,0,0" FontSize="11" FontWeight="SemiBold" />
+                            <TextBlock Text="{Binding StatusLabel}" Foreground="{Binding StatusColor}" Margin="0,5,0,0" FontSize="12" FontWeight="SemiBold" />
                           </StackPanel>
                           <StackPanel Grid.Column="2" HorizontalAlignment="Right" Margin="18,0,0,0">
                             <TextBlock Text="{Binding PlayerLabel}" FontWeight="Bold" FontSize="13" HorizontalAlignment="Right" />
@@ -206,156 +223,181 @@
                     </DataTemplate>
                   </ItemsControl.ItemTemplate>
                 </ItemsControl>
-              </DockPanel>
+              </ScrollViewer>
+            </Grid>
+          </DockPanel>
+        </Border>
+        <Border x:Name="LogsPanel" Grid.Column="2" Style="{StaticResource PanelStyle}" Padding="20"
+                Opacity="0">
+          <Border.RenderTransform><TranslateTransform x:Name="LogsTranslate" /></Border.RenderTransform>
+          <DockPanel>
+            <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="4,0,4,16">
+              <Border Width="4" Height="17" CornerRadius="2" Background="{StaticResource AccentBrush}" Margin="0,1,10,0" />
+              <TextBlock Text="Журнал" FontSize="18" FontWeight="Bold" />
+            </StackPanel>
+            <Border Background="#55090B10" BorderBrush="#1FFFFFFF" BorderThickness="1" CornerRadius="12" Padding="8">
+              <ListBox x:Name="LogsList" Background="Transparent" BorderThickness="0"
+                       Foreground="#FFADB0B8" FontFamily="Cascadia Code, Consolas" FontSize="12"
+                       ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                       ScrollViewer.VerticalScrollBarVisibility="Auto">
+                <ListBox.ItemTemplate>
+                  <DataTemplate>
+                    <TextBlock Text="{Binding}" TextWrapping="Wrap" FontFamily="Cascadia Mono, Consolas"
+                               Foreground="#FFD1D5DD" LineHeight="18"/>
+                  </DataTemplate>
+                </ListBox.ItemTemplate>
+                <ListBox.ItemContainerStyle>
+                  <Style TargetType="ListBoxItem">
+                    <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                    <Setter Property="Template">
+                      <Setter.Value>
+                        <ControlTemplate TargetType="ListBoxItem">
+                          <Border BorderBrush="#10FFFFFF" BorderThickness="0,0,0,1" Padding="8">
+                            <ContentPresenter/>
+                          </Border>
+                        </ControlTemplate>
+                      </Setter.Value>
+                    </Setter>
+                  </Style>
+                </ListBox.ItemContainerStyle>
+              </ListBox>
             </Border>
+          </DockPanel>
+        </Border>
+      </Grid>
 
-            <Border Grid.Column="2" Style="{StaticResource PanelStyle}" Padding="20">
-              <StackPanel>
-                <StackPanel Orientation="Horizontal">
-                  <Border Width="4" Height="17" CornerRadius="2" Background="{StaticResource AccentBrush}" Margin="0,1,10,0" />
-                  <TextBlock Text="Таймер" FontSize="17" FontWeight="Bold" />
-                </StackPanel>
-                <TextBlock x:Name="ShutdownStatusText" Text="Таймер не запланирован"
-                           Foreground="{StaticResource MutedBrush}" FontSize="11" Margin="14,7,0,14"
-                           TextWrapping="Wrap"/>
-
-                <Border Style="{StaticResource SegmentedControlStyle}">
-                  <Grid>
-                    <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
-                    <RadioButton x:Name="ShutdownPcTimerRadio" Content="Выключить ПК" GroupName="TimerAction"
-                                 IsChecked="True" Style="{StaticResource SegmentRadioStyle}"/>
-                    <RadioButton x:Name="CloseSquadTimerRadio" Grid.Column="1" Content="Закрыть Squad"
-                                 GroupName="TimerAction" Style="{StaticResource SegmentRadioStyle}"/>
-                  </Grid>
-                </Border>
-
-                <TextBlock Text="ЧЕРЕЗ НЕСКОЛЬКО МИНУТ" Style="{StaticResource FieldLabelStyle}" Margin="0,16,0,6"/>
-                <Grid>
-                  <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="8"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                  <TextBox x:Name="ShutdownDelayMinutesText" Text="60" ToolTip="Задержка в минутах"
-                           Style="{StaticResource DarkTextBoxStyle}"/>
-                  <Button Grid.Column="2" Content="Запустить" Click="ScheduleShutdownDelayClick"
-                          Style="{StaticResource PrimaryButtonStyle}" Padding="14,0"/>
-                </Grid>
-
-                <TextBlock Text="ИЛИ К ТОЧНОМУ ВРЕМЕНИ" Style="{StaticResource FieldLabelStyle}" Margin="0,16,0,6"/>
-                <Grid>
-                  <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="8"/><ColumnDefinition Width="92"/></Grid.ColumnDefinitions>
-                  <Border Background="#B3090B10" BorderBrush="#2FFFFFFF" BorderThickness="1"
-                          CornerRadius="9" ClipToBounds="True" Height="40" VerticalAlignment="Center">
-                    <DatePicker x:Name="ShutdownDatePicker" Style="{StaticResource DarkDatePickerStyle}"
-                                VerticalAlignment="Center"/>
-                  </Border>
-                  <TextBox x:Name="ShutdownTimeText" Grid.Column="2" Style="{StaticResource DarkTextBoxStyle}"
-                           HorizontalContentAlignment="Center" ToolTip="Время в формате ЧЧ:ММ"/>
-                </Grid>
-                <Button Content="Запланировать" Click="ScheduleShutdownClick" Style="{StaticResource PrimaryButtonStyle}"
-                        Margin="0,9,0,0"/>
-                <Button x:Name="CancelShutdownButton" Content="Отменить таймер" Click="CancelShutdownClick"
-                        Style="{StaticResource DangerButtonStyle}" Margin="0,8,0,0"/>
+      <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto"
+                    Visibility="{Binding IsChecked, ElementName=ScheduleTab, Converter={StaticResource BoolVisibility}}">
+        <Grid MaxWidth="1264" Margin="28,0,28,24" VerticalAlignment="Top">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition/>
+            <ColumnDefinition Width="18"/>
+            <ColumnDefinition/>
+          </Grid.ColumnDefinitions>
+          <Border Style="{StaticResource PanelStyle}" Padding="20">
+            <StackPanel>
+              <StackPanel Orientation="Horizontal">
+                <Border Width="4" Height="17" CornerRadius="2" Background="{StaticResource AccentBrush}" Margin="0,1,10,0" />
+                <TextBlock Text="Таймер" FontSize="18" FontWeight="Bold" />
               </StackPanel>
-            </Border>
+              <TextBlock x:Name="ShutdownStatusText" Text="Таймер не запланирован"
+                         Foreground="{StaticResource MutedBrush}" FontSize="13" Margin="14,7,0,14"
+                         TextWrapping="Wrap"/>
 
-            <Border x:Name="LogsPanel" Grid.Column="4" Style="{StaticResource PanelStyle}" Padding="20"
-                    Opacity="0" Height="393" VerticalAlignment="Top">
-              <Border.RenderTransform><TranslateTransform x:Name="LogsTranslate" /></Border.RenderTransform>
-              <DockPanel>
-                <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="4,0,4,16">
-                  <Border Width="4" Height="17" CornerRadius="2" Background="{StaticResource AccentBrush}" Margin="0,1,10,0" />
-                  <TextBlock Text="Журнал" FontSize="17" FontWeight="Bold" />
-                </StackPanel>
-                <Border Background="#66000000" BorderBrush="#1FFFFFFF" BorderThickness="1" CornerRadius="12" Padding="8">
-                  <ListBox x:Name="LogsList" Background="Transparent" BorderThickness="0"
-                           Foreground="#FFADB0B8" FontFamily="Cascadia Code, Consolas" FontSize="11"
-                           ScrollViewer.HorizontalScrollBarVisibility="Disabled"
-                           ScrollViewer.VerticalScrollBarVisibility="Auto">
-                    <ListBox.ItemContainerStyle><Style TargetType="ListBoxItem"><Setter Property="Padding" Value="7,5"/><Setter Property="HorizontalContentAlignment" Value="Stretch"/><Setter Property="FocusVisualStyle" Value="{x:Null}"/><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ListBoxItem"><Border Background="Transparent" CornerRadius="5" Padding="{TemplateBinding Padding}"><ContentPresenter/></Border></ControlTemplate></Setter.Value></Setter></Style></ListBox.ItemContainerStyle>
-                  </ListBox>
-                </Border>
-              </DockPanel>
-            </Border>
-          </Grid>
+              <Border Style="{StaticResource SegmentedControlStyle}">
+                <Grid>
+                  <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
+                  <RadioButton x:Name="ShutdownPcTimerRadio" Content="Выключить ПК" GroupName="TimerAction"
+                               IsChecked="True" Style="{StaticResource SegmentRadioStyle}"/>
+                  <RadioButton x:Name="CloseSquadTimerRadio" Grid.Column="1" Content="Закрыть Squad"
+                               GroupName="TimerAction" Style="{StaticResource SegmentRadioStyle}"/>
+                </Grid>
+              </Border>
 
-          <Border Grid.Row="6" Style="{StaticResource PanelStyle}" Padding="20">
-            <Grid>
-              <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="14"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+              <TextBlock Text="ЗАДЕРЖКА В МИНУТАХ" Style="{StaticResource FieldLabelStyle}" Margin="0,16,0,6"/>
               <Grid>
-                <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                <StackPanel Orientation="Horizontal">
-                  <Border Width="4" Height="17" CornerRadius="2" Background="{StaticResource AccentBrush}" Margin="0,1,10,0" />
-                  <TextBlock Text="Система" FontSize="17" FontWeight="Bold" />
-                </StackPanel>
-                <TextBlock Grid.Column="1" Text="ОБНОВЛЕНИЕ КАЖДЫЕ 2 СЕК." Foreground="{StaticResource MutedBrush}"
-                           FontSize="9" FontWeight="Bold" VerticalAlignment="Center" />
+                <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="8"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                <TextBox x:Name="ShutdownDelayMinutesText" Text="60" ToolTip="Задержка в минутах"
+                         Style="{StaticResource DarkTextBoxStyle}"/>
+                <Button Grid.Column="2" Content="Запустить" Click="ScheduleShutdownDelayClick"
+                        Style="{StaticResource BaseButtonStyle}" Padding="14,0"/>
               </Grid>
 
-              <ItemsControl x:Name="SystemMetricsList" Grid.Row="2">
-                <ItemsControl.ItemsPanel>
-                  <ItemsPanelTemplate>
-                    <WrapPanel />
-                  </ItemsPanelTemplate>
-                </ItemsControl.ItemsPanel>
-                <ItemsControl.ItemTemplate>
-                  <DataTemplate>
-                    <Border Width="292" Height="184" Background="#0CFFFFFF" BorderBrush="#24FFFFFF"
-                            BorderThickness="1" CornerRadius="14" Padding="16" Margin="0,0,10,10">
-                      <Grid>
-                        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
-                        <Grid>
-                          <TextBlock Text="{Binding Title}" Foreground="{StaticResource MutedBrush}" FontSize="10"
-                                     FontWeight="ExtraBold" TextTrimming="CharacterEllipsis" Margin="0,0,86,0"/>
-                          <TextBlock Text="{Binding Secondary}" HorizontalAlignment="Right"
-                                     Foreground="{Binding SecondaryBrush}" FontSize="11" FontWeight="Bold"/>
-                        </Grid>
-                        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,6,0,4">
-                          <TextBlock Text="{Binding Value}" FontSize="23" FontWeight="ExtraBold"/>
-                          <TextBlock Text=" загрузка" Foreground="{StaticResource MutedBrush}" FontSize="11"
-                                     VerticalAlignment="Bottom" Margin="3,0,0,4"/>
-                        </StackPanel>
-                        <controls:Sparkline Grid.Row="2" Values="{Binding Values}" Stroke="{Binding Stroke}"
-                                            Maximum="100" Unit="%" MinHeight="82"/>
-                      </Grid>
-                    </Border>
-                  </DataTemplate>
-                </ItemsControl.ItemTemplate>
-              </ItemsControl>
-            </Grid>
+              <TextBlock Text="ИЛИ К ТОЧНОМУ ВРЕМЕНИ" Style="{StaticResource FieldLabelStyle}" Margin="0,16,0,6"/>
+              <Grid>
+                <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="8"/><ColumnDefinition Width="92"/></Grid.ColumnDefinitions>
+                <Border Background="#B3090B10" BorderBrush="#2FFFFFFF" BorderThickness="1"
+                        CornerRadius="9" ClipToBounds="True" Height="40" VerticalAlignment="Center">
+                  <DatePicker x:Name="ShutdownDatePicker" Style="{StaticResource DarkDatePickerStyle}"
+                              VerticalAlignment="Center"/>
+                </Border>
+                <TextBox x:Name="ShutdownTimeText" Grid.Column="2" Style="{StaticResource DarkTextBoxStyle}"
+                         HorizontalContentAlignment="Center" ToolTip="Время в формате ЧЧ:ММ"/>
+              </Grid>
+              <Button Content="Запланировать" Click="ScheduleShutdownClick" Style="{StaticResource PrimaryButtonStyle}"
+                      Margin="0,9,0,0"/>
+              <Button x:Name="CancelShutdownButton" IsEnabled="False" Content="Отменить таймер" Click="CancelShutdownClick"
+                      Style="{StaticResource DangerButtonStyle}" Margin="0,8,0,0"/>
+            </StackPanel>
           </Border>
-
-          <Border Grid.Row="8" Style="{StaticResource PanelStyle}" Padding="20">
-            <Grid>
-              <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="18"/><ColumnDefinition/></Grid.ColumnDefinitions>
-              <StackPanel>
-                <StackPanel Orientation="Horizontal">
-                  <Border Width="4" Height="17" CornerRadius="2" Background="{StaticResource AccentBrush}" Margin="0,1,10,0" />
-                  <TextBlock Text="Автозапуск" FontSize="17" FontWeight="Bold" />
-                </StackPanel>
-                <TextBlock x:Name="ScheduledStartStatusText" Text="Автозапуск не запланирован"
-                           Foreground="{StaticResource MutedBrush}" FontSize="11" Margin="14,7,0,0"/>
-                <TextBlock Text="Windows запустит клиент с активным автосидингом." Foreground="{StaticResource MutedBrush}"
-                           FontSize="11" Margin="14,5,0,0" TextWrapping="Wrap"/>
+          <Border Grid.Column="2" Style="{StaticResource PanelStyle}" Padding="20">
+            <StackPanel>
+              <StackPanel Orientation="Horizontal">
+                <Border Width="4" Height="17" CornerRadius="2" Background="{StaticResource AccentBrush}" Margin="0,1,10,0" />
+                <TextBlock Text="Автозапуск" FontSize="18" FontWeight="Bold" />
               </StackPanel>
-              <StackPanel Grid.Column="2">
-                <Grid>
-                  <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="8"/><ColumnDefinition Width="92"/></Grid.ColumnDefinitions>
-                  <Border Background="#B3090B10" BorderBrush="#2FFFFFFF" BorderThickness="1"
-                          CornerRadius="9" ClipToBounds="True" Height="40">
-                    <DatePicker x:Name="ScheduledStartDatePicker" Style="{StaticResource DarkDatePickerStyle}"/>
-                  </Border>
-                  <TextBox x:Name="ScheduledStartTimeText" Grid.Column="2" Style="{StaticResource DarkTextBoxStyle}"
-                           HorizontalContentAlignment="Center" ToolTip="Время в формате ЧЧ:ММ"/>
-                </Grid>
-                <CheckBox x:Name="WakeToRunCheckBox" Content="Разбудить компьютер для запуска" IsChecked="True"
-                          Foreground="{StaticResource TextBrush}" Margin="0,10,0,0"/>
-                <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
-                  <Button Content="Запланировать" Click="ScheduleAutoseederClick" Style="{StaticResource PrimaryButtonStyle}"/>
-                  <Button Content="Удалить задачу" Click="RemoveScheduledAutoseederClick" Style="{StaticResource DangerButtonStyle}" Margin="8,0,0,0"/>
-                </StackPanel>
+              <TextBlock x:Name="ScheduledStartStatusText" Text="Автозапуск не запланирован"
+                         Foreground="{StaticResource MutedBrush}" FontSize="13" Margin="14,7,0,0" TextWrapping="Wrap"/>
+              <TextBlock Text="Windows запустит клиент с активным автосидингом." Foreground="{StaticResource MutedBrush}"
+                         FontSize="13" Margin="14,5,0,0" TextWrapping="Wrap"/>
+              <TextBlock Text="ДАТА И ВРЕМЯ ЗАПУСКА" Style="{StaticResource FieldLabelStyle}" Margin="0,20,0,6"/>
+              <Grid>
+                <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="8"/><ColumnDefinition Width="92"/></Grid.ColumnDefinitions>
+                <Border Background="#B3090B10" BorderBrush="#2FFFFFFF" BorderThickness="1"
+                        CornerRadius="9" ClipToBounds="True" Height="40">
+                  <DatePicker x:Name="ScheduledStartDatePicker" Style="{StaticResource DarkDatePickerStyle}"/>
+                </Border>
+                <TextBox x:Name="ScheduledStartTimeText" Grid.Column="2" Style="{StaticResource DarkTextBoxStyle}"
+                         HorizontalContentAlignment="Center" ToolTip="Время в формате ЧЧ:ММ"/>
+              </Grid>
+              <CheckBox x:Name="WakeToRunCheckBox" Content="Разбудить компьютер для запуска" IsChecked="True"
+                        Foreground="{StaticResource TextBrush}" Margin="0,10,0,0"/>
+              <StackPanel Margin="0,16,0,0">
+                <Button Content="Запланировать" Click="ScheduleAutoseederClick" Style="{StaticResource PrimaryButtonStyle}"/>
+                <Button Content="Удалить задачу" Click="RemoveScheduledAutoseederClick" Style="{StaticResource DangerButtonStyle}" Margin="0,8,0,0"/>
               </StackPanel>
-            </Grid>
+            </StackPanel>
           </Border>
-
         </Grid>
+      </ScrollViewer>
+
+      <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto"
+                    Visibility="{Binding IsChecked, ElementName=SystemTab, Converter={StaticResource BoolVisibility}}">
+        <Border MaxWidth="1264" Margin="28,0,28,24" VerticalAlignment="Top" Style="{StaticResource PanelStyle}" Padding="20">
+          <Grid>
+            <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="14"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+            <Grid>
+              <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+              <StackPanel Orientation="Horizontal">
+                <Border Width="4" Height="17" CornerRadius="2" Background="{StaticResource AccentBrush}" Margin="0,1,10,0" />
+                <TextBlock Text="Система" FontSize="18" FontWeight="Bold" />
+              </StackPanel>
+              <TextBlock Grid.Column="1" Text="ОБНОВЛЕНИЕ КАЖДЫЕ 2 СЕК." Foreground="{StaticResource MutedBrush}"
+                         FontSize="11" FontWeight="Bold" VerticalAlignment="Center" />
+            </Grid>
+
+            <ItemsControl x:Name="SystemMetricsList" Grid.Row="2">
+              <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                  <UniformGrid Columns="2"/>
+                </ItemsPanelTemplate>
+              </ItemsControl.ItemsPanel>
+              <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                  <Border Height="176" Background="#0CFFFFFF" BorderBrush="#24FFFFFF"
+                          BorderThickness="1" CornerRadius="14" Padding="16" Margin="6">
+                    <Grid>
+                      <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                      <Grid>
+                        <TextBlock Text="{Binding Title}" ToolTip="{Binding Title}" Foreground="{StaticResource MutedBrush}" FontSize="12"
+                                   FontWeight="ExtraBold" TextTrimming="CharacterEllipsis" Margin="0,0,86,0"/>
+                        <TextBlock Text="{Binding Secondary}" HorizontalAlignment="Right"
+                                   Foreground="{Binding SecondaryBrush}" FontSize="11" FontWeight="Bold"/>
+                      </Grid>
+                      <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,6,0,4">
+                        <TextBlock Text="{Binding Value}" FontSize="23" FontWeight="ExtraBold"/>
+                        <TextBlock Text=" загрузка" Foreground="{StaticResource MutedBrush}" FontSize="11"
+                                   VerticalAlignment="Bottom" Margin="3,0,0,4"/>
+                      </StackPanel>
+                      <controls:Sparkline Grid.Row="2" Values="{Binding Values}" Stroke="{Binding Stroke}"
+                                          Maximum="100" Unit="%" MinHeight="74"/>
+                    </Grid>
+                  </Border>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </Grid>
+        </Border>
       </ScrollViewer>
     </Grid>
   </Grid>

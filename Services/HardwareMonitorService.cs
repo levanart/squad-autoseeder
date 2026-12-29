@@ -11,7 +11,7 @@ internal sealed class HardwareMonitorService : IVisitor, IDisposable
         IsCpuEnabled = true,
         IsGpuEnabled = true,
         IsMemoryEnabled = true,
-        IsMotherboardEnabled = true
+        IsMotherboardEnabled = false
     };
 
     public HardwareMonitorService() => _computer.Open();

@@ -6,7 +6,9 @@ internal sealed class ScheduledStartService
 {
     private const string TaskName = "5thMR Autoseeder Scheduled Start";
 
-    public void Schedule(DateTime localStart, bool wakeToRun)
+    public void Schedule(DateTime localStart, bool wakeToRun) => Schedule(TaskName, localStart, wakeToRun);
+
+    internal static void Schedule(string taskName, DateTime localStart, bool wakeToRun)
     {
         if (localStart <= DateTime.Now.AddMinutes(1))
             throw new ArgumentOutOfRangeException(nameof(localStart), "Время запуска должно быть минимум на минуту позже текущего.");
@@ -35,17 +37,36 @@ internal sealed class ScheduledStartService
         action.Arguments = "--scheduled-start";
         action.WorkingDirectory = AppContext.BaseDirectory;
 
-        folder.RegisterTaskDefinition(TaskName, definition, 6, null, null, 3, null);
+        folder.RegisterTaskDefinition(taskName, definition, 6, null, null, 3, null);
     }
 
-    public void Remove()
+    internal static DateTime? NextRun(string taskName = TaskName)
     {
         dynamic service = CreateService();
         service.Connect();
         dynamic folder = service.GetFolder("\\");
-        try { folder.DeleteTask(TaskName, 0); }
-        catch (System.Runtime.InteropServices.COMException ex) when ((uint)ex.HResult == 0x80070002) { }
+        try
+        {
+            dynamic task = folder.GetTask(taskName);
+            DateTime next = task.NextRunTime;
+            return task.Enabled && next > DateTime.Now ? next : null;
+        }
+        catch (Exception ex) when (IsMissing(ex)) { return null; }
     }
+
+    public void Remove() => Remove(TaskName);
+
+    internal static void Remove(string taskName)
+    {
+        dynamic service = CreateService();
+        service.Connect();
+        dynamic folder = service.GetFolder("\\");
+        try { folder.DeleteTask(taskName, 0); }
+        // The COM binder also maps ERROR_FILE_NOT_FOUND to FileNotFoundException.
+        catch (Exception ex) when (IsMissing(ex)) { }
+    }
+
+    private static bool IsMissing(Exception ex) => ex.HResult == unchecked((int)0x80070002);
 
     private static dynamic CreateService()
     {

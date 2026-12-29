@@ -4,13 +4,13 @@
              ShutdownMode="OnExplicitShutdown">
   <Application.Resources>
     <Color x:Key="PageColor">#090A0D</Color>
-    <Color x:Key="PanelColor">#E611141B</Color>
+    <Color x:Key="PanelColor">#8A11141B</Color>
     <Color x:Key="CardColor">#991D2028</Color>
-    <Color x:Key="BorderColor">#24FFFFFF</Color>
+    <Color x:Key="BorderColor">#1CFFFFFF</Color>
     <Color x:Key="AccentColor">#FFFF7A1A</Color>
     <Color x:Key="AccentSoftColor">#FFFFB15C</Color>
-    <Color x:Key="TextColor">#FFF5F5F7</Color>
-    <Color x:Key="MutedColor">#FF888D98</Color>
+    <Color x:Key="TextColor">#FFFAFAFA</Color>
+    <Color x:Key="MutedColor">#FFABB1BC</Color>
 
     <SolidColorBrush x:Key="PageBrush" Color="{StaticResource PageColor}" />
     <SolidColorBrush x:Key="PanelBrush" Color="{StaticResource PanelColor}" />
@@ -23,7 +23,6 @@
 
     <Style TargetType="TextBlock">
       <Setter Property="FontFamily" Value="Segoe UI Variable Text, Segoe UI" />
-      <Setter Property="Foreground" Value="{StaticResource TextBrush}" />
       <Setter Property="TextOptions.TextFormattingMode" Value="Display" />
     </Style>
 
@@ -32,6 +31,37 @@
       <Setter Property="FontSize" Value="11" />
       <Setter Property="FontWeight" Value="ExtraBold" />
     </Style>
+
+    <Style x:Key="NavigationStyle" TargetType="RadioButton">
+      <Setter Property="Foreground" Value="{StaticResource MutedBrush}"/>
+      <Setter Property="FontSize" Value="14"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="RadioButton">
+            <Grid Background="Transparent" Margin="4,0">
+              <Border x:Name="Surface" CornerRadius="10" Padding="18,9" VerticalAlignment="Center">
+                <ContentPresenter/>
+              </Border>
+              <Border x:Name="Underline" VerticalAlignment="Bottom" Margin="16,0" Height="3" CornerRadius="2"/>
+            </Grid>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="Surface" Property="Background" Value="#12FFFFFF"/>
+                <Setter Property="Foreground" Value="{StaticResource TextBrush}"/>
+              </Trigger>
+              <Trigger Property="IsChecked" Value="True">
+                <Setter TargetName="Underline" Property="Background" Value="{StaticResource AccentBrush}"/>
+                <Setter Property="Foreground" Value="{StaticResource AccentSoftBrush}"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <BooleanToVisibilityConverter x:Key="BoolVisibility"/>
 
     <Style x:Key="PanelStyle" TargetType="Border">
       <Setter Property="Background" Value="{StaticResource PanelBrush}" />
@@ -93,7 +123,7 @@
                 </BeginStoryboard>
               </EventTrigger>
               <Trigger Property="IsMouseOver" Value="True">
-                <Setter TargetName="ButtonBorder" Property="Background" Value="#18FFFFFF" />
+                <Setter TargetName="ButtonBorder" Property="Opacity" Value="0.88" />
                 <Setter TargetName="ButtonBorder" Property="BorderBrush" Value="#55FF7A1A" />
               </Trigger>
               <Trigger Property="IsPressed" Value="True"><Setter TargetName="ButtonBorder" Property="Opacity" Value="0.74" /></Trigger>
@@ -155,6 +185,12 @@
           </ControlTemplate>
         </Setter.Value>
       </Setter>
+      <Style.Triggers>
+        <Trigger Property="IsEnabled" Value="False">
+          <Setter Property="Opacity" Value="0.48" />
+          <Setter Property="Cursor" Value="Arrow" />
+        </Trigger>
+      </Style.Triggers>
     </Style>
 
     <Style x:Key="WindowButtonStyle" TargetType="Button">
@@ -165,7 +201,7 @@
 
     <Style x:Key="FieldLabelStyle" TargetType="TextBlock">
       <Setter Property="Foreground" Value="{StaticResource MutedBrush}" />
-      <Setter Property="FontSize" Value="9" />
+      <Setter Property="FontSize" Value="11" />
       <Setter Property="FontWeight" Value="ExtraBold" />
     </Style>
 
@@ -208,7 +244,7 @@
     <Style x:Key="SegmentRadioStyle" TargetType="RadioButton">
       <Setter Property="Height" Value="34" />
       <Setter Property="Foreground" Value="{StaticResource MutedBrush}" />
-      <Setter Property="FontSize" Value="10" />
+      <Setter Property="FontSize" Value="12" />
       <Setter Property="FontWeight" Value="Bold" />
       <Setter Property="Cursor" Value="Hand" />
       <Setter Property="Template">

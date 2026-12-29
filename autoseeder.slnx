@@ -1,3 +1,4 @@
 <Solution>
   <Project Path="Autoseeder.Client.csproj" />
+  <Project Path="Tests/Autoseeder.Tests.csproj" />
 </Solution>
